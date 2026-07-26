@@ -1,5 +1,21 @@
 const projects = [
   {
+    title: "Blood Report Analyzer",
+    description:
+      "An AI-powered web application that analyzes blood report PDFs, extracts biomarkers, generates simplified summaries, and answers medical queries using RAG.",
+    tech: [
+      "React.js",
+      "FastAPI",
+      "ChromaDB",
+      "Groq",
+      "SQLite",
+      "Tailwind CSS"
+    ],
+    image: "/projects/blood-report-analyzer.png",
+    github: "https://github.com/Dnyaneshwar-dnyanu/health-report-analyzer",
+    live: "#",
+  },
+  {
     title: "Peer Review Platform",
     description:
       "A full-stack academic peer review platform that streamlines classroom project evaluation. Teachers can create classrooms, students can submit projects, and teachers can review with structured feedback and grading.",
