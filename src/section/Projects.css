@@ -1,0 +1,131 @@
+.projects { background: var(--surface); }
+.eyebrow { display: flex; gap: 12px; align-items: center; color: #c9c9c9; }
+.eyebrow::before { content: ""; width: 7px; height: 7px; background: var(--lime); }
+.work-title { position: relative; padding-bottom: calc(.65 * var(--space)); }
+.work-title h2 { margin-top: .38em; }
+.work-title svg { position: absolute; bottom: 15%; right: 0; width: 16vw; height: 16vw; color: var(--lime); }
+.feature {
+  display: grid;
+  grid-template-columns: 1.55fr 1fr;
+  gap: 6%;
+  align-items: center;
+  padding-block: clamp(50px, 6vw, 110px);
+  border-top: 1px solid var(--rule);
+}
+.cover {
+  display: block;
+  width: 100%;
+  position: relative;
+  aspect-ratio: 1.25;
+  overflow: hidden;
+  background: var(--card);
+}
+.cover-art {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  transition: transform .8s var(--ease);
+}
+.cover-arrow {
+  position: absolute;
+  bottom: 18px;
+  right: 18px;
+  border-radius: 50%;
+  padding: 12px;
+  background: var(--paper);
+  color: var(--ink);
+  width: 48px;
+  height: 48px;
+}
+.cover:hover .cover-art { transform: scale(1.045); }
+.cover:hover .cover-arrow { background: var(--lime); }
+.cover img { width: 100%; }
+.peer .cover-art { background: repeating-linear-gradient(120deg,#8e89bf,#b2afd6 11%,#c2bcdf 14%,#9690be 23%); }
+.lens .cover-art { background: repeating-radial-gradient(circle at 15% 120%, #305b64, #8cbab8 15%, #acdcda 16%, #2a5961 26%); }
+.cover:not(.shield) img {
+  width: 86%;
+  border-radius: 6px;
+  box-shadow: 0 35px 65px -20px #080812aa;
+}
+.project-label, .project-links { display: flex; align-items: center; gap: 24px; }
+.project-index { display: inline-block; color: var(--lime); overflow: clip; }
+.project-index span { display: block; }
+.project-copy h3, .presentation h3 {
+  font-weight: 560;
+  font-size: clamp(2.4rem,4.2vw,6rem);
+  line-height: 1.02;
+  letter-spacing: -.06em;
+  margin: .55em 0 .4em;
+}
+.project-copy p, .presentation section p, .presentation img + p {
+  font-size: clamp(1rem, 1.28vw, 1.3rem);
+  color: #bdbdbd;
+  max-width: 52ch;
+  letter-spacing: -.01em;
+}
+.technology { display: flex; flex-wrap: wrap; gap: 10px 16px; margin: 26px 0 38px; color: #d3d3d3; }
+.technology li:not(:last-child)::after { content: "/"; margin-left: 16px; color: #797979; }
+.project-links { margin-top: 12px; gap: 30px; }
+.project-links a { gap: 6px; }
+.archive { margin-top: 4vw; }
+.archive h3 { margin-bottom: 24px; }
+.archive button {
+  display: grid;
+  grid-template-columns: 1fr auto auto;
+  align-items: center;
+  text-align: left;
+  gap: 4vw;
+  width: 100%;
+  font-size: clamp(22px, 2.55vw, 50px);
+  font-weight: 500;
+  letter-spacing: -.045em;
+  line-height: 1.1;
+  padding: 26px 0;
+  border-top: 1px solid var(--rule);
+  transition: color .3s, padding .4s var(--ease);
+}
+.archive button:hover { color: var(--lime); padding-inline: 1%; }
+.archive .meta { color: var(--muted); }
+.archive button:last-child { border-bottom: 1px solid var(--rule); }
+
+html:has(dialog[open]) { overflow: hidden; }
+.presentation {
+  margin: auto;
+  width: min(90vw, 850px);
+  max-height: 88dvh;
+  color: var(--paper);
+  background: var(--card);
+  overscroll-behavior: contain;
+}
+.presentation::backdrop { background: #000b; backdrop-filter: blur(10px); }
+.presentation > div { padding: 0 clamp(20px,4vw,68px) 40px; }
+.presentation header {
+  position: sticky;
+  top: 0;
+  background: var(--card);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-block: 10px;
+  border-bottom: 1px solid #414141;
+}
+.presentation button { width: 44px; height: 44px; display: grid; place-items: center; }
+.presentation img { width: 100%; max-height: 55vh; object-fit: contain; margin-block: 28px; }
+.presentation h4 { font-size: 1.35rem; font-weight: 550; margin: 28px 0 8px; }
+.presentation .project-links { margin-top: 30px; }
+@media (min-width: 961px) and (min-height: 720px) {
+  .feature { align-items: start; min-height: 90svh; }
+  .feature > * { position: sticky; top: calc(var(--bar) + 4vh); }
+  .cover { max-height: 72svh; }
+  .cover img { max-height: 72svh; object-fit: contain; }
+}
+@media (max-width: 960px) {
+  .feature { grid-template-columns: 1fr; gap: 30px; }
+  .cover { aspect-ratio: 1.4; }
+  .cover-arrow { width: 40px; height: 40px; padding: 10px; right: 12px; bottom: 12px; }
+  .archive button { grid-template-columns: 1fr auto; }
+  .archive .meta { display: none; }
+  .work-title svg { top: 0; width: 12vw; height: 12vw; }
+  .technology { margin-block: 20px 26px; }
+}

@@ -1,70 +1,91 @@
-const projects = [
+const github = "https://github.com/Dnyaneshwar-dnyanu/";
+
+export const featured = [
   {
-    title: "Blood Report Analyzer",
-    description:
-      "An AI-powered web application that analyzes blood report PDFs, extracts biomarkers, generates simplified summaries, and answers medical queries using RAG.",
-    tech: [
-      "React.js",
-      "FastAPI",
-      "ChromaDB",
-      "Groq",
-      "SQLite",
-      "Tailwind CSS"
+    title: "APIShield",
+    category: "API management platform",
+    description: "A gateway for publishing and monetizing APIs. It validates API keys, rate limits traffic and tracks usage against subscription quotas.",
+    tech: ["Java", "Spring Boot", "Microservices", "Redis", "Kafka", "MySQL"],
+    image: "/projects/shield.svg",
+    alt: "Architecture illustration of APIShield routing requests through a gateway with Redis and Kafka",
+    theme: "shield",
+    github: github + "API_Shield",
+    details: [
+      ["Two paths through the system", "An API owner publishes an endpoint and sets up plans. Developers subscribe and create keys. Separate Spring Boot services manage the registry, subscriptions and keys, while the gateway handles traffic to the published API."],
+      ["What happens on a request?", "The gateway resolves the destination and checks the key. Redis keeps rate limits and subscription counters close to the request path. A burst of requests can hit the rate limit even when the subscriber still has quota left."],
+      ["Usage without a second wait", "The gateway publishes request events to Kafka. An analytics consumer records logs and aggregates usage in MySQL, so forwarding a request doesn’t depend on a dashboard update."],
     ],
-    image: "/projects/blood-report-analyzer.png",
-    github: "https://github.com/Dnyaneshwar-dnyanu/health-report-analyzer",
-    live: "#",
   },
   {
-    title: "Peer Review Platform",
-    description:
-      "A full-stack academic peer review platform that streamlines classroom project evaluation. Teachers can create classrooms, students can submit projects, and teachers can review with structured feedback and grading.",
-    tech: ["React", "Node.js", "Express", "MongoDB", "JWT"],
-    image:
-      "/projects/peer-review.png",
-    github: "https://github.com/Dnyaneshwar-dnyanu/peer-review",
+    title: "Student Peer Review System",
+    category: "Education technology",
+    description: "A shared classroom for project submissions, peer evaluations, teacher feedback and AI-assisted assessment.",
+    tech: ["React", "Node.js", "Express", "MongoDB", "JWT", "AI integration"],
+    image: "/projects/peer-review.webp",
+    alt: "PeerReview homepage showing the student and teacher workflows",
+    theme: "peer",
+    github: github + "peer-review",
     live: "https://student-peer-review-nu.vercel.app/",
+    details: [
+      ["One rubric, multiple reviewers", "A teacher creates a classroom and confirms the marking criteria extracted from a rubric PDF. Students join with a code, submit documentation and link their GitHub repositories."],
+      ["Keeping roles separate", "The Express API uses JWT authentication to distinguish teachers and students. Students evaluate peer work. Teachers can request an AI assessment and enter their own marks and feedback for each criterion."],
+      ["Who decides the grade?", "The teacher reviews the assessments before publishing results. The system keeps that decision separate from the generated report and supports exporting the class results."],
+    ],
   },
+  {
+    title: "BloodLens AI",
+    category: "AI-powered application",
+    description: "A document analysis tool that turns blood report PDFs and scans into reviewable results, trend charts and plain-language explanations.",
+    tech: ["React", "Node.js", "MongoDB", "Vector Search", "RAG"],
+    image: "/projects/bloodlens.webp",
+    alt: "BloodLens home screen with its biomarker analytics preview",
+    theme: "lens",
+    github: github + "AI_Blood_Report_Analyzer",
+    details: [
+      ["From file to table", "Text-based PDFs and scanned reports take different paths. Direct parsing or OCR supplies text for extraction. The review screen lets the user check uncertain values before saving them."],
+      ["Comparing reports", "The comparison view lines up the same biomarker across reports. It shows values over time and flags differences in units that could make a comparison misleading."],
+      ["Retrieving context", "The backend searches a collection of reference material using vector embeddings in MongoDB. Retrieved passages provide context for the AI’s explanations of report terminology."],
+    ],
+  },
+];
+
+export const archive = [
   {
     title: "SplitWise Expense Splitter",
-    description:
-      "A modern full-stack expense management app for shared bills, group expenses, and simplified settlements. Tracks who paid, who owes whom, and minimizes transactions intelligently.",
+    category: "Personal finance",
+    description: "Tracks shared bills, calculates each person’s net balance and simplifies group settlements.",
     tech: ["React", "Node.js", "Express", "MongoDB"],
-    image:
-      "/projects/expense-splitter.png",
-    github: "https://github.com/Dnyaneshwar-dnyanu/Expense-splitter",
+    image: "/projects/expense-splitter.webp",
+    alt: "SplitWise homepage for managing shared expenses",
+    github: github + "Expense-splitter",
     live: "https://expense-splitter-plum.vercel.app/",
   },
   {
     title: "Kannada Word Builder & Validator",
-    description:
-      "A linguistic toolkit that builds and validates Kannada words using Sandhi rules, vibhakti handling, dictionary validation, and fuzzy matching for smart correction suggestions.",
-    tech: ["Python", "NLP", "Dictionary Processing"],
-    image:
-      "https://images.unsplash.com/photo-1451187580459-43490279c0fa",
-    github: "https://github.com/Dnyaneshwar-dnyanu/UK-Boys__Problem-Statement-2",
-    live: "#",
+    category: "Language tools",
+    description: "Builds and validates Kannada words with Sandhi rules, vibhakti handling and dictionary lookups. Fuzzy matching suggests corrections.",
+    tech: ["Python", "NLP", "Dictionary processing"],
+    image: "/certificates/kannada-hackathon.jpeg",
+    alt: "Kannada Hackathon award certificate for the language toolkit",
+    github: github + "kannada-nlp-sandhi-engine",
   },
   {
     title: "Weather Now",
-    description:
-      "A responsive weather web application with real-time forecasts, geolocation support, and immersive weather insights in a clean UI experience.",
+    category: "Weather forecast",
+    description: "Uses geolocation to display local conditions and forecasts in a responsive weather dashboard.",
     tech: ["HTML", "API", "CSS", "JavaScript"],
-    image:
-      "/projects/weather-app.jpg",
-    github: "https://github.com/Dnyaneshwar-dnyanu/Weather-App",
+    image: "/projects/weather-app.webp",
+    alt: "Weather Now showing current conditions and a forecast",
+    github: github + "Weather-App",
     live: "https://sunflick.netlify.app/",
   },
   {
     title: "Spotify Clone",
-    description:
-      "A responsive Spotify-inspired music player with dynamic playlists, album loading, seek controls, volume slider, and seamless desktop/mobile support.",
+    category: "Music player",
+    description: "A responsive player with dynamic playlists, album loading, seeking and volume controls.",
     tech: ["HTML", "CSS", "JavaScript"],
-    image:
-      "/projects/spotify-clone.png",
-    github: "https://github.com/Dnyaneshwar-dnyanu/Spotify-Clone",
-    live: "#",
+    image: "/projects/spotify-clone.webp",
+    alt: "Music player with its playlist grid and playback controls",
+    github: github + "Spotify-Clone",
   },
 ];
-
-export default projects;
