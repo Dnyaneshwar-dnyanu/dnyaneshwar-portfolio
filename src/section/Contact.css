@@ -1,0 +1,64 @@
+.contact { padding-bottom: clamp(28px, 4vw, 88px); }
+.contact-grid {
+  margin-block: clamp(30px, 4vw, 86px) clamp(48px, 8vw, 140px);
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  align-items: center;
+  gap: 8%;
+}
+.contact .display { font-size: clamp(4rem, 10.4vw, 215px); }
+.email {
+  display: inline-flex;
+  align-items: center;
+  gap: .4em;
+  font-size: clamp(1.3rem, 2.6vw, 3.4rem);
+  font-weight: 500;
+  letter-spacing: -.05em;
+  position: relative;
+  margin-top: 1em;
+  min-height: 44px;
+  line-height: 1.4;
+  transition: color .35s;
+}
+.email::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 2px;
+  background: var(--lime);
+  transform-origin: left;
+  transition: transform .6s var(--ease);
+}
+.email svg { color: var(--lime); width: 1.2em; height: 1.2em; transition: transform .45s var(--ease); }
+.email:hover { color: var(--lime); }
+.email:hover::after { transform: scaleX(.25); }
+.email:hover svg { transform: translate(12%,-12%) rotate(45deg); }
+.contact-form { display: grid; gap: 24px; }
+.contact-form label { display: grid; gap: 6px; color: #ccc; font-size: 1rem; }
+.contact-form :is(input, textarea) {
+  width: 100%;
+  color: var(--paper);
+  padding: 8px 0;
+  font-size: 1.125rem;
+  min-height: 44px;
+  border-bottom: 1px solid #656565;
+  border-radius: 0;
+  resize: vertical;
+}
+.contact-form :is(input, textarea):focus { outline: none; border-bottom-color: var(--lime); }
+.contact-form .pill { width: 100%; font-size: 14px; justify-content: space-between; min-height: 64px; padding-inline: 28px; }
+.contact-form .pill svg { width: 24px; }
+.contact-form [role="status"] { font-size: 15px; min-height: 1.6em; color: #ccc; }
+.socials, .site-footer { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 3.5vw; }
+.socials a { gap: 6px; }
+.socials a:last-child { margin-left: auto; }
+.site-footer { justify-content: space-between; border-top: 1px solid var(--rule); padding-block: 26px; color: var(--muted); }
+.site-footer a { color: var(--paper); }
+@media (max-width: 860px) {
+  .contact-grid { grid-template-columns: 1fr; gap: 54px; }
+  .contact .display { font-size: min(16vw, 7rem); }
+  .email { font-size: min(6vw, 2.25rem); }
+  .socials { gap: 6px 22px; }
+  .socials a:last-child { margin-left: 0; }
+  .site-footer, .site-footer a { font-size: .68rem; gap: 7px; }
+}

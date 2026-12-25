@@ -1,4 +1,4 @@
-@import 'tailwindcss';
+@import 'tailwindcss/preflight.css';
 @import '@fontsource/anton/latin-400.css';
 
 @font-face {

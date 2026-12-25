@@ -1,31 +1,10 @@
-import { SiLeetcode, SiHackerrank, SiGithub } from "react-icons/si";
+export const email = import.meta.env.VITE_MY_EMAIL || "dnyanu0506@gmail.com";
+const phone = import.meta.env.VITE_PHONE_NO;
 
 export const profiles = [
-  {
-    name: "GitHub",
-    username: "@Dnyaneshwar-dnyanu",
-    link: "https://github.com/Dnyaneshwar-dnyanu",
-    icon: SiGithub,
-    color: "text-white",
-    description:
-      "Explore my repositories, full-stack projects, and development journey.",
-  },
-  {
-    name: "LeetCode",
-    username: "@Dnyaneshwar_0506",
-    link: "https://leetcode.com/u/Dnyaneshwar_0506/",
-    icon: SiLeetcode,
-    color: "text-yellow-400",
-    description:
-      "Problem solving, algorithmic practice, and coding interview preparation.",
-  },
-  {
-    name: "HackerRank",
-    username: "@dnyaneshwarbhaj1",
-    link: "https://www.hackerrank.com/profile/dnyaneshwarbhaj1",
-    icon: SiHackerrank,
-    color: "text-green-500",
-    description:
-      "Programming challenges, skill verification, and coding practice.",
-  },
+  ["GitHub", import.meta.env.VITE_GITHUB_URL || "https://github.com/Dnyaneshwar-dnyanu"],
+  ["LinkedIn", import.meta.env.VITE_LINKEDIN_URL || "https://www.linkedin.com/in/dnyaneshwar-bhajantri-bb30832bb/"],
+  ["LeetCode", "https://leetcode.com/u/Dnyaneshwar_0506/"],
+  ["HackerRank", "https://www.hackerrank.com/profile/dnyaneshwarbhaj1"],
+  ...(phone ? [["WhatsApp", "https://wa.me/" + phone]] : []),
 ];
