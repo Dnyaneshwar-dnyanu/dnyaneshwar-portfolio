@@ -1,12 +1,12 @@
 export const educationData = [
     {
-        year: "2023 - Present",
-        institution: "M S Ramaiah Institute of Technology",
-        degree: "Bachelor of Engineering - Computer Science",
-        score: "CGPA: 9.0 / 10",
+        year: "2023–2027",
+        institution: "MS Ramaiah Institute of Technology",
+        degree: "B.E. Computer Science and Engineering",
+        score: "CGPA: 9.04 / 10",
     },
     {
-        year: "2021 - 2023",
+        year: "2021–2023",
         institution: "CLE PU College",
         degree: "Pre-University Course - Science (PCMB)",
         score: "Percentage: 92.17%",
