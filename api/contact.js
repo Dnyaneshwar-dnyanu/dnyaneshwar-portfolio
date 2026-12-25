@@ -56,10 +56,10 @@ export default async function handler(req, res) {
         const safeMessage = escapeHTML(message.trim());
 
         // 6. Send email notification
-        const { data, error } = await resend.emails.send({
+        const { error } = await resend.emails.send({
             from: process.env.EMAIL_FROM,
             to: [process.env.EMAIL_TO],
-            reply_to: safeEmail,
+            replyTo: email.trim(),
             subject: `Portfolio Contact from ${safeName}`,
             html: `
                 <h2>New Contact</h2>

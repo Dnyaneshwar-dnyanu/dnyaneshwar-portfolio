@@ -8,20 +8,21 @@ import Activity from "./section/Activity";
 import Contact from "./section/Contact";
 import Footer from "./components/Footer";
 
-function App() {
+export default function App() {
   return (
-    <div className="min-h-screen bg-black">
+    <>
+      <a className="skip pill primary" href="#main">Skip to content</a>
       <Navbar />
-      <Hero />
-      <About />
-      <Skills />
-      <Projects />
-      <Education />
-      <Activity />
-      <Contact />
+      <main id="main">
+        <Hero />
+        <Projects />
+        <Education />
+        <About />
+        <Skills />
+        <Activity />
+        <Contact />
+      </main>
       <Footer />
-    </div>
+    </>
   );
 }
-
-export default App;
