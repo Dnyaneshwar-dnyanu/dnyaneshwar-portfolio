@@ -1,3 +1,4 @@
+import Motion from "./components/Motion";
 import Navbar from "./components/Navbar";
 import Hero from "./section/Hero";
 import About from "./section/About";
@@ -23,6 +24,7 @@ export default function App() {
         <Contact />
       </main>
       <Footer />
+      <Motion />
     </>
   );
 }
