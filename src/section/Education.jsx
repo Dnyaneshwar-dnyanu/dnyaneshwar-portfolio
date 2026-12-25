@@ -1,7 +1,7 @@
 import { useLayoutEffect, useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { certifications, educationData } from "../data/EducationAndCertification";
+import { educationData } from "../data/EducationAndCertification";
 import "./Background.css";
 
 gsap.registerPlugin(ScrollTrigger);
@@ -50,8 +50,6 @@ export default function Education() {
             ))}
           </ol>
         </div>
-        <h3 className="eyebrow meta">Awards & certificates</h3>
-        <div>{certifications.map(item => <div key={item.title}><a className="text-link" href={item.link}>{item.title}</a></div>)}</div>
       </div>
     </section>
   );

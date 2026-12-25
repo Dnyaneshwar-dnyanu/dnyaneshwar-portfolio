@@ -15,29 +15,32 @@ export const educationData = [
 
 export const certifications = [
     {
-        title: "CodeQuest - Coding Competition",
+        title: "CodeQuest", result: "2nd Prize",
         description:
             "Secured 2nd place in CodeQuest by demonstrating strong problem-solving, algorithmic thinking, and coding performance under competition conditions.",
         image: "/certificates/codequest.jpeg",
         link: "https://drive.google.com/file/d/1ky0efNjUIIZ7eM58nChHlYQwtjaTNVgT/view?usp=drive_link",
     },
     {
-        title: "Kannada Hackathon Competition",
+        title: "Kannada Hackathon", result: "2nd Prize",
         description:
             "Awarded 2nd place for building the Kannada Word Builder & Validator toolkit focused on linguistic processing, word validation, and correction suggestions.",
         image: "/certificates/kannada-hackathon.jpeg",
         link: "https://drive.google.com/file/d/1BMr8vo_UYjRxD3YSRuudfGj4XtHF4kFv/view?usp=drive_link",
     },
     {
+        title: "NPTEL", result: "Cloud Computing",
+    },
+    {
         title: "Generative AI with Azure",
-        issuer: "Microsoft Azure",
+        result: "Microsoft Azure",
         description:
             "Completed certification focused on Generative AI concepts, Azure AI services, model capabilities, and practical AI application workflows.",
         image: "/certificates/azure-ai.png",
         link: "https://drive.google.com/file/d/1LSbG1ThUvPhEAjq-PF0L7AEef8OjQKv2/view?usp=drive_link",
     },
     {
-        title: "Be10X AI Tools Workshop",
+        title: "Be10X AI Tools", result: "Workshop",
         description:
             "Hands-on workshop exploring modern AI productivity tools, automation workflows, and practical applications for faster development and content generation.",
         image: "/certificates/be10x.png",

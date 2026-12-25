@@ -1,0 +1,49 @@
+.stack h2 { margin-block: .35em .8em; }
+.stack dl { border-bottom: 1px solid var(--rule); }
+.stack-row {
+  display: grid;
+  grid-template-columns: 28% 1fr;
+  align-items: baseline;
+  gap: 18px;
+  padding: clamp(24px, 3vw, 48px) 0;
+  border-top: 1px solid var(--rule);
+}
+.stack-row dt { display: flex; gap: 1.5vw; color: var(--muted); }
+.stack-row dt span { color: var(--lime); }
+.stack-row dd { display: flex; flex-wrap: wrap; gap: .32em .62em; font-size: clamp(23px, 2.6vw, 54px); line-height: 1.18; letter-spacing: -.055em; font-weight: 510; }
+.stack-row dd span { transition: transform .35s var(--ease), color .3s; }
+.stack-row dd span:hover { color: var(--lime); transform: translateY(-4px); }
+.stack-row dd span:not(:last-child)::after { content: "/"; margin-left: .62em; color: #585858; font-weight: 300; }
+.awards { background: var(--surface); }
+.award-list { margin-top: clamp(32px, 4vw, 80px); border-bottom: 1px solid var(--rule); }
+.award-list summary, .award-list > p {
+  display: grid;
+  grid-template-columns: 1fr 23% 44px;
+  gap: 12px;
+  font-weight: 540;
+  font-size: clamp(24px, 3vw, 58px);
+  line-height: 1.08;
+  letter-spacing: -.05em;
+  align-items: center;
+  border-top: 1px solid var(--rule);
+  padding: .75em 0;
+}
+.award-list summary { transition: color .3s; }
+.award-list summary::-webkit-details-marker { display: none; }
+.award-list summary:hover, .award-list details[open] summary { color: var(--lime); }
+.award-list svg { justify-self: end; transition: transform .4s var(--ease); }
+.award-list details[open] summary svg { transform: rotate(45deg); }
+.award-list .meta { color: #c6c6c6; }
+.credential { display: flex; align-items: center; gap: 4vw; color: #bbb; padding-bottom: 2.5rem; }
+.credential img { max-width: 38%; max-height: 360px; object-fit: contain; }
+.credential p { max-width: 42ch; }
+.credential a { margin-top: 12px; color: var(--paper); }
+@media (max-width: 760px) {
+  .stack-row { grid-template-columns: 1fr; }
+  .stack-row dt { gap: 1rem; }
+  .award-list summary, .award-list > p { grid-template-columns: 1fr auto; }
+  .award-list .meta { grid-area: 2 / 1; }
+  .award-list summary svg { grid-area: 1 / 2 / 3; }
+  .credential { display: grid; }
+  .credential img { max-width: 100%; }
+}
