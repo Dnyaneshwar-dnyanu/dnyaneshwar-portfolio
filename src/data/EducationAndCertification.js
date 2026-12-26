@@ -29,7 +29,20 @@ export const certifications = [
         link: "https://drive.google.com/file/d/1BMr8vo_UYjRxD3YSRuudfGj4XtHF4kFv/view?usp=drive_link",
     },
     {
-        title: "NPTEL", result: "Cloud Computing",
+        title: "NPTEL",
+        result: "Cloud Computing",
+        description:
+            "Completed coursework covering cloud computing fundamentals, architecture, service management, data and resource management, cloud security, virtualization, fog computing, and serverless technologies.",
+        image: "/certificates/cloud-computing.png",
+        link: "https://drive.google.com/file/d/1ObPC3hNU2iHB8m3Bgn1N0bqH77peu9Rf/view?usp=drive_link"
+    },
+    {
+        title: "NPTEL",
+        result: "Multi-Core Computer Architecture",
+        description:
+            "Completed coursework focused on computer organization, processor architecture, instruction pipelining, multi-core processors, cache memory optimization, GPUs, memory systems, and on-chip interconnects.",
+        image: "/certificates/multicore-architecture.png",
+        link: "https://drive.google.com/file/d/1wGR1wt87YDFZUNlSHDEaJ3soDLaPNjPK/view?usp=drive_link"
     },
     {
         title: "Generative AI with Azure",

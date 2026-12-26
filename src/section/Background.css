@@ -26,8 +26,6 @@
 .story h2 + p:not(.meta) { color: var(--paper); font-size: clamp(1.4rem,2.12vw,2.75rem); line-height: 1.3; letter-spacing: -.04em; }
 .marquee { margin-top: var(--space); position: relative; overflow: clip; color: var(--ink); background: var(--lime); }
 .ribbon.display { display: flex; width: max-content; padding: .36em 0; font-size: clamp(3rem, 6.2vw, 9rem); animation: marquee 36s linear infinite; }
-.marquee button { position: absolute; right: var(--gutter); top: calc(50% - 22px); width: 44px; height: 44px; display: grid; place-items: center; border-radius: 50%; background: var(--ink); color: var(--paper); }
-.marquee button:focus-visible { outline-color: var(--ink); }
 .marquee[data-paused="true"] .ribbon { animation-play-state: paused; }
 @keyframes marquee { to { transform: translateX(-33.333333%); } }
 @media (max-width: 860px) {
@@ -39,6 +37,5 @@
   .timeline li { padding-bottom: 3.25rem; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .marquee button, .ribbon span[aria-hidden="true"] { display: none; }
   .ribbon.display { width: auto; justify-content: center; font-size: 4.6vw; }
 }

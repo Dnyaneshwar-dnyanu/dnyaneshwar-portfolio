@@ -12,11 +12,6 @@ export default function Education() {
         <div className="timeline">
           <div className="progress-line" aria-hidden="true" />
           <ol>
-            <li>
-              <p className="meta accent">Selected / Upcoming</p>
-              <h3>HashedIn by Deloitte</h3>
-              <p>SDE Intern</p>
-            </li>
             {educationData.map(item => (
               <li key={item.institution}>
                 <p className="meta">{item.year}</p>
