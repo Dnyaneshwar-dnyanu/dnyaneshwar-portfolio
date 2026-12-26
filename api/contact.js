@@ -1,7 +1,5 @@
 import { Resend } from "resend";
 
-const resend = new Resend(process.env.RESEND_API_KEY);
-
 // Helper to escape HTML characters and prevent HTML/XSS injection in the email template
 const escapeHTML = (str) => {
     if (!str) return "";
@@ -18,6 +16,10 @@ const escapeHTML = (str) => {
 };
 
 export default async function handler(req, res) {
+    return handleContact(req, res, process.env);
+}
+
+export async function handleContact(req, res, env) {
     // 1. Enforce POST requests
     if (req.method !== "POST") {
         return res.status(405).json({
@@ -56,9 +58,15 @@ export default async function handler(req, res) {
         const safeMessage = escapeHTML(message.trim());
 
         // 6. Send email notification
+        const { RESEND_API_KEY, EMAIL_FROM, EMAIL_TO } = env;
+        if (!RESEND_API_KEY?.trim() || !EMAIL_FROM?.trim() || !EMAIL_TO?.trim()) {
+            console.error("Contact email configuration is incomplete. Check RESEND_API_KEY, EMAIL_FROM and EMAIL_TO.");
+            return res.status(503).json({ error: "Email delivery is not configured." });
+        }
+        const resend = new Resend(RESEND_API_KEY.trim());
         const { error } = await resend.emails.send({
-            from: process.env.EMAIL_FROM,
-            to: [process.env.EMAIL_TO],
+            from: EMAIL_FROM.trim(),
+            to: [EMAIL_TO.trim()],
             replyTo: email.trim(),
             subject: `Portfolio Contact from ${safeName}`,
             html: `
@@ -72,8 +80,8 @@ export default async function handler(req, res) {
 
         // 7. Hide detailed system errors from clients
         if (error) {
-            console.error("Resend API Send Failure:", error);
-            return res.status(500).json({
+            console.error("Resend rejected the contact email:", error.name);
+            return res.status(502).json({
                 error: "Failed to dispatch notification email.",
             });
         }
@@ -83,7 +91,7 @@ export default async function handler(req, res) {
         });
 
     } catch (err) {
-        console.error("Unhandled API Serverless Error:", err);
+        console.error("Contact email failed:", err.name);
         return res.status(500).json({
             error: "An unexpected server error occurred.",
         });

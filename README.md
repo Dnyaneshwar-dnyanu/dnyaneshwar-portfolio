@@ -15,16 +15,16 @@ npm ci
 npm run dev
 ```
 
-Vite serves the frontend. To exercise the serverless contact endpoint locally, configure the mail settings below and run `npx vercel dev`. A successful real submission sends an email.
+Both `npm run dev` and `npm run preview` serve `/api/contact` using the same email handler as Vercel. Configure the three mail settings below in `.env` and restart the local server after changing them. Submitting the form sends a real email to `EMAIL_TO`. The visible email link uses `VITE_MY_EMAIL` independently.
 
 ## Verify changes
 
 | Command | What it checks |
 | --- | --- |
 | `npm run lint` | ESLint checks on the application and API |
-| `npm test` | Production build, browser interactions at three viewport sizes, and mocked contact requests |
+| `npm test` | Production build, browser interactions at three viewport sizes, and the local contact API with mocked Resend delivery |
 | `npm run build` | Creates deployable static files in `dist/` |
-| `npm run preview` | Serves the latest production build locally |
+| `npm run preview` | Serves the latest production build and the local contact endpoint |
 
 Browser tests use Playwright Core and an installed copy of Chrome. Set `BROWSER_CHANNEL=msedge` to use Edge. Tests intercept outbound mail and require no real credentials.
 

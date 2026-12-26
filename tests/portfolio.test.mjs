@@ -7,6 +7,10 @@ import { preview } from "vite";
 let server, browser, baseURL;
 
 before(async () => {
+  // The Vite plugin loads these server-only settings before the browser starts.
+  process.env.RESEND_API_KEY = "re_test";
+  process.env.EMAIL_FROM = "sender@example.org";
+  process.env.EMAIL_TO = "recipient@example.org";
   server = await preview({ preview: { host: "127.0.0.1", port: 0, open: false } });
   baseURL = "http://127.0.0.1:" + server.httpServer.address().port;
   browser = await chromium.launch({ channel: process.env.BROWSER_CHANNEL || "chrome" });
@@ -70,14 +74,19 @@ for (const [width, height] of [[390, 844], [768, 1024], [1440, 900]]) {
   });
 }
 
-test("Contact validation, retry and clearing after success", async t => {
+test("Contact form reaches the local API, retries and clears only on success", async t => {
   const page = await browser.newPage({ baseURL, reducedMotion: "reduce" });
   t.after(() => page.close());
   const requests = [];
-  await page.route("**/api/contact", route => {
-    requests.push(route.request().postDataJSON());
-    const success = requests.length > 1;
-    return route.fulfill({ status: success ? 200 : 500, json: { success } });
+  // Exercise the real route from the browser. Only intercept the provider call.
+  const log = t.mock.method(console, "error", () => {});
+  t.mock.method(globalThis, "fetch", async (url, options) => {
+    assert.equal(String(url), "https://api.resend.com/emails");
+    requests.push(JSON.parse(options.body));
+    if (requests.length === 1) {
+      return Response.json({ name: "application_error", message: "Test outage" }, { status: 500 });
+    }
+    return Response.json({ id: "test-message" });
   });
   await page.goto("/#contact");
   const message = page.getByLabel("Message", { exact: true });
@@ -91,10 +100,14 @@ test("Contact validation, retry and clearing after success", async t => {
   await message.fill("Hello");
   await send.click();
   await page.getByText(/try again/).waitFor();
+  assert.equal(log.mock.calls[0].arguments[1], "application_error");
   assert.equal(await message.inputValue(), "Hello");
   await send.click();
   await page.getByText(/Message sent/).waitFor();
   assert.equal(await message.inputValue(), "");
-  assert.deepEqual(requests[0], { name: "Test", email: "test@example.org", message: "Hello" });
+  assert.equal(requests.length, 2);
+  assert.equal(requests[0].reply_to, "test@example.org");
+  assert.deepEqual(requests[0].to, ["recipient@example.org"]);
+  assert.match(requests[0].html, /Hello/);
   assert.deepEqual(requests[1], requests[0]);
 });

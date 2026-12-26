@@ -34,11 +34,23 @@ export default function ContactForm() {
         body: JSON.stringify({ name, email, message }),
         signal: AbortSignal.timeout(20000),
       });
-      if (!response.ok || !(await response.json()).success) throw new Error("Delivery failed");
+      if (response.status === 404 || !response.headers.get("content-type")?.includes("application/json")) {
+        setStatus("The contact form is unavailable on this server. Please use the email link.");
+        return;
+      }
+      const result = await response.json();
+      if (!response.ok || !result.success) {
+        if (response.status === 400) setStatus(result.error || "Please check the form fields.");
+        else if (response.status === 503) setStatus("Email delivery isn’t configured. Please use the email link.");
+        else setStatus("The email service couldn’t send your message. Please try again or use the email link.");
+        return;
+      }
       form.reset();
       setStatus("Message sent. Thanks for getting in touch!");
-    } catch {
-      setStatus("Couldn’t send your message. Please try again or use the email link.");
+    } catch (error) {
+      setStatus(error.name === "TimeoutError"
+        ? "Delivery could not be confirmed in time. Your message is still here."
+        : "Couldn’t reach the contact service. Check your connection and try again.");
     } finally {
       sending.current = false;
       setPending(false);
