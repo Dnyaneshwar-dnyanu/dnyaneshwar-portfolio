@@ -47,7 +47,7 @@ export default function HeroScene() {
   return (
     <>
       <div className="sculpture" ref={frame} aria-hidden="true">
-        <img src="/sculpture.webp" alt="" width="1200" height="1200" fetchPriority="high" />
+        <img src="/sculpture.webp" srcSet="/sculpture-compact.webp 360w, /sculpture-small.webp 640w, /sculpture.webp 1200w" sizes="(max-width: 480px) min(81vw, 37svh), (max-width: 760px) min(84vw, 42svh), (max-aspect-ratio: 4/5) 55vw, min(49vw, 77svh)" alt="" width="1200" height="1200" fetchPriority="high" />
       </div>
       {playing !== null &&
         <button className="motion-toggle" type="button" aria-label={playing ? "Pause sculpture" : "Play sculpture"}

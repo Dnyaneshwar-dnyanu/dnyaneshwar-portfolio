@@ -1,8 +1,5 @@
-import {
-  BufferGeometry, CatmullRomCurve3, Float32BufferAttribute, Mesh,
-  OrthographicCamera, Scene, ShaderMaterial, Vector3, WebGLRenderer,
-} from "three";
-import { fragmentShader, vertexShader } from "./studioShaders";
+import { BufferGeometry, CatmullRomCurve3, Float32BufferAttribute, Vector3 } from "three";
+import { metalRenderer } from "./metalRenderer";
 
 const tau = 2 * Math.PI;
 
@@ -66,19 +63,14 @@ function makeKnot() {
 }
 
 export function createSculpture(root, canvas, context) {
-  const renderer = new WebGLRenderer({ canvas, context, alpha: true, antialias: true });
-  const camera = new OrthographicCamera(-4.1, 4.1, 4.1, -4.1, .1, 24);
-  camera.position.z = 10;
-  const scene = new Scene();
-  const mesh = new Mesh(makeKnot(), new ShaderMaterial({ vertexShader, fragmentShader }));
-  scene.add(mesh);
+  const geometry = makeKnot();
+  let renderer = metalRenderer(context, geometry);
   root.append(canvas);
 
   let playing = true, visible = false, frame, previous = 0, time = 0;
   let pitch = 0, yaw = 0;
   function render() {
-    mesh.rotation.set(.27 + .18 * Math.sin(time * .28) + pitch, -.22 + .23 * Math.sin(time * .2) + yaw, 1.05 + .19 * Math.sin(time * .26));
-    renderer.render(scene, camera);
+    renderer.draw(.27 + .18 * Math.sin(time * .28) + pitch, -.22 + .23 * Math.sin(time * .2) + yaw, 1.05 + .19 * Math.sin(time * .26));
   }
   function tick(now) {
     const delta = Math.min(60, now - previous);
@@ -102,7 +94,7 @@ export function createSculpture(root, canvas, context) {
   }
   function resize() {
     const pixels = Math.min(1440, Math.ceil(root.clientWidth * Math.min(devicePixelRatio, 1.75)));
-    renderer.setSize(pixels, pixels, false);
+    canvas.width = canvas.height = pixels;
     render();
     root.dataset.ready = "";
   }
@@ -114,8 +106,8 @@ export function createSculpture(root, canvas, context) {
   view.observe(root);
   window.addEventListener("pointermove", move, options);
   document.addEventListener("visibilitychange", sync, options);
-  canvas.addEventListener("webglcontextlost", () => { delete root.dataset.ready; sync(); }, options);
-  canvas.addEventListener("webglcontextrestored", () => { resize(); sync(); }, options);
+  canvas.addEventListener("webglcontextlost", event => { event.preventDefault(); delete root.dataset.ready; sync(); }, options);
+  canvas.addEventListener("webglcontextrestored", () => { renderer = metalRenderer(context, geometry); resize(); sync(); }, options);
   return {
     play(value) { playing = value; sync(); },
     dispose() {
@@ -123,8 +115,7 @@ export function createSculpture(root, canvas, context) {
       view.disconnect();
       size.disconnect();
       cancelAnimationFrame(frame);
-      mesh.geometry.dispose();
-      mesh.material.dispose();
+      geometry.dispose();
       renderer.dispose();
       canvas.remove();
       delete root.dataset.ready;

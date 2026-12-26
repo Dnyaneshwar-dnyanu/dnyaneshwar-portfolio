@@ -35,6 +35,7 @@ export default function CustomCursor() {
       window.addEventListener("pointermove", move, options);
       window.addEventListener("blur", hide, options);
       window.addEventListener("keydown", hide, options);
+      window.addEventListener("scroll", hide, options);
       document.addEventListener("pointerleave", hide, options);
       document.addEventListener("click", hide, options);
     }

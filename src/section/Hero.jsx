@@ -1,26 +1,10 @@
-import { useLayoutEffect, useRef } from "react";
 import { ArrowDown, ArrowDownRight, Download, Globe } from "lucide-react";
-import gsap from "gsap";
 import HeroScene from "../components/HeroScene";
 import "./Hero.css";
 
 export default function Hero() {
-  const hero = useRef(null);
-  useLayoutEffect(() => {
-    const media = gsap.matchMedia();
-    media.add("(prefers-reduced-motion: no-preference)", () => {
-      if (window.scrollY > window.innerHeight) return;
-      gsap.timeline({ defaults: { ease: "power3.out" } })
-        .from(".hero-info, .greeting", { y: 12, opacity: 0, duration: .55 })
-        .from(".hero-name > span > span", { yPercent: 108, stagger: .11, duration: .86 }, .08)
-        .from(".sculpture", { scale: .85, rotation: -12, opacity: 0, duration: 1.2 }, .06)
-        .from(".intro, .hero-actions, .hero-foot", { opacity: 0, y: 18, stagger: .08, duration: .6 }, .44);
-    }, hero);
-    return () => media.revert();
-  }, []);
-
   return (
-    <section id="hero" ref={hero} className="hero">
+    <section id="hero" className="hero">
       <div className="wrap hero-inner">
         <div className="hero-info meta">
           <p><i /> Software engineer <span>·</span> Bengaluru, India</p>
@@ -29,7 +13,7 @@ export default function Hero() {
         <div className="hero-body">
           <div className="hero-copy">
             <p className="greeting">Hello, world. I'm</p>
-            <h1 className="display hero-name">
+            <h1 className="display hero-name" aria-label="Dnyaneshwar Bhajantri">
               <span><span>Dnyaneshwar</span></span>{" "}
               <span><span>Bhajantri<b className="accent">.</b></span></span>
             </h1>

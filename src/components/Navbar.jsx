@@ -21,7 +21,7 @@ export default function Navbar() {
     function update() {
       root.classList.toggle("scrolled", window.scrollY > 16);
       const current = sections.findLast(section => section.getBoundingClientRect().top <= window.innerHeight * .35);
-      setActive(current?.id ?? "");
+      setActive(current?.id === "achievements" ? "skills" : current?.id ?? "");
     }
     update();
     window.addEventListener("scroll", update, { passive: true });

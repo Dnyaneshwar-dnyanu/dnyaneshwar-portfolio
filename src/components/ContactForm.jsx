@@ -46,7 +46,7 @@ export default function ContactForm() {
   }
 
   return (
-    <form className="contact-form" onSubmit={submit} aria-label="Send a message">
+    <form className="contact-form" method="post" action="/api/contact" onSubmit={submit} aria-label="Send a message">
       <label>Your name<input name="name" autoComplete="name" maxLength="100" required readOnly={pending} /></label>
       <label>Email address<input name="email" autoComplete="email" type="email" maxLength="100" required readOnly={pending} /></label>
       <label>Message<textarea name="message" rows="4" maxLength="5000" required readOnly={pending} /></label>

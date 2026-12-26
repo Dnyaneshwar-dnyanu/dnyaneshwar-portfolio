@@ -1,16 +1,22 @@
 // Analytic strip lights keep the chrome reflections sharp without an HDR map.
 export const vertexShader = `
+  precision highp float;
+  attribute vec3 position;
+  attribute vec3 normal;
   attribute float shade;
+  uniform mat4 rotation;
   varying vec3 vNormal;
   varying float vShade;
   void main() {
-    vNormal = normalMatrix * normal;
+    vNormal = mat3(rotation) * normal;
     vShade = shade;
-    gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.);
+    gl_Position = rotation * vec4(position, 1.);
+    gl_Position.xyz /= vec3(4.1, 4.1, -10.);
   }
 `;
 
 export const fragmentShader = `
+  precision highp float;
   varying vec3 vNormal;
   varying float vShade;
   float strip(float x, float width, float blur) {

@@ -28,11 +28,12 @@ html.lenis-smooth { scroll-behavior: auto; }
 }
 .cursor.hovering::before { transform: scale(.46); background: #b8ff5c45; border: 2px solid var(--lime); }
 .cursor:not(:empty)::before { transform: scale(1); background: var(--lime); }
-.tracking :is(.hero-body, .cover, [data-cursor]) { cursor: none; }
-.tracking .hero-body a { cursor: pointer; }
+.tracking, .tracking :is(.cover, [data-cursor]) { cursor: none; }
+.tracking a { cursor: pointer; }
+.tracking a[data-cursor] { cursor: none; }
 @media (forced-colors: active) {
   .cursor { display: none; }
-  .tracking :is(.hero-body, .cover, [data-cursor]) { cursor: auto; }
+  .tracking, .tracking :is(.cover, a[data-cursor], [data-cursor]) { cursor: auto; }
 }
 @media (prefers-reduced-motion: no-preference) {
   dialog[open] { animation: enter .42s var(--ease); }

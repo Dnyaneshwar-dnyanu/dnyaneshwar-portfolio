@@ -26,7 +26,7 @@ export default async function handler(req, res) {
     }
 
     try {
-        const { name, email, message } = req.body;
+        const { name, email, message } = req.body ?? {};
 
         // 2. Validate presence and type of body parameters
         if (!name || typeof name !== "string" || !name.trim()) {
